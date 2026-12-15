@@ -114,7 +114,7 @@ footer{padding:28px 0 48px;text-align:center;color:var(--deep)}
   <div class="menu">
     <div class="row"><div><b>Tarta grande</b><small>Clásica, Don Apolonio y todos los sabores de la carta</small></div><div class="price">22 cm 24 €<br>24 cm 26 €</div></div>
     <div class="row"><div><b>Roscón</b><small>Happy Hippo, Pantera Rosa, Lotus, pistacho y galletas dinosaurio</small></div><div class="price">1/4 25 €<br>1/2 35 €</div></div>
-    <div class="row"><div><b>Panettón</b><small>Happy Hippo, Pantera Rosa, Lotus, pistacho y galletas dinosaurio</small></div><div class="price">20 €</div></div>
+    <div class="row"><div><b>Panettón</b><small>Happy Hippo, Pantera Rosa, Lotus, pistacho, galletas dinosaurio y Ferrero Rocher</small></div><div class="price">20 €</div></div>
   </div>
 </section>
 
@@ -202,7 +202,7 @@ var NAV=['Happy Hippo','Pantera Rosa','Lotus','Pistacho','Galletas dinosaurio'];
 var P={
   tarta:{name:'Tarta grande',lab:'Tamaño',flavors:TARTA,sizes:[['22 cm (12–14 porciones)','22 cm · 12–14 porciones',24],['24 cm','24 cm',26]]},
   roscon:{name:'Roscón',lab:'Tamaño',flavors:NAV,sizes:[['1/4 de roscón','1/4 de roscón',25],['1/2 roscón','1/2 roscón',35]]},
-  panettone:{name:'Panettón',lab:'Formato',flavors:NAV,sizes:[['Panettón entero','Panettón entero',20]]}
+  panettone:{name:'Panettón',lab:'Formato',flavors:NAV.concat(['Ferrero Rocher']),sizes:[['Panettón entero','Panettón entero',20]]}
 };
 function type(){return document.querySelector('input[name=type]:checked').value}
 function build(){
