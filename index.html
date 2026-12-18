@@ -195,6 +195,8 @@ var d=$('date'),t=$('time'),err=$('err'),dh=$('dh');
 var LIM={0:15,1:0,2:5,3:5,4:5,5:15,6:15};
 // Tartas ya reservadas por día, por ejemplo {'2026-12-18':4}. Se actualiza a mano.
 var BOOKED={};
+// Días con el límite de encargos alcanzado: no se puede reservar para estas fechas.
+var CLOSED={'2026-12-25':1,'2027-01-01':1};
 function pad(n){return String(n).padStart(2,'0')}
 function iso(x){return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())}
 var TARTA=['Clásica','Añejo Don Apolonio','Queso azul Don Apolonio','Milky Bar','Happy Hippo','Kinder Bueno','Oreo','Pantera Rosa','Lotus','Pistacho','Cereales de leche','Nutella','Donut'];
@@ -220,7 +222,7 @@ function ranges(day){
 }
 function dayOf(v){var p=v.split('-');return p.length<3?null:new Date(+p[0],p[1]-1,+p[2])}
 function left(v){if(type()!=='tarta')return 99;var x=dayOf(v);if(!x)return 0;return (LIM[x.getDay()]||0)-(BOOKED[v]||0)}
-function list(x){var out=[];ranges(x.getDay()).forEach(function(r){for(var m=r[0];m<=r[1]-15;m+=15){var dt=new Date(x.getFullYear(),x.getMonth(),x.getDate(),0,m);if(dt>=earliest)out.push([m,dt])}});return out}
+function list(x){var out=[];if(CLOSED[iso(x)])return out;ranges(x.getDay()).forEach(function(r){for(var m=r[0];m<=r[1]-15;m+=15){var dt=new Date(x.getFullYear(),x.getMonth(),x.getDate(),0,m);if(dt>=earliest)out.push([m,dt])}});return out}
 var x0=new Date(earliest.getFullYear(),earliest.getMonth(),earliest.getDate());
 d.min=iso(x0);
 for(var k=0;k<8&&!list(x0).length;k++)x0.setDate(x0.getDate()+1);
@@ -231,6 +233,7 @@ function slots(){
   if(!x)return;
   var n=left(d.value),l=list(x);
   dh.textContent='Lunes cerrado.';
+  if(CLOSED[d.value]){t.innerHTML='<option value="">Límite de encargos alcanzado</option>';dh.textContent='Ya hemos alcanzado el límite de encargos para ese día. Elige otro día.';return}
   if(!ranges(x.getDay()).length){t.innerHTML='<option value="">Cerrado ese día</option>';return}
   if(n<=0){t.innerHTML='<option value="">Completo ese día</option>';dh.textContent='Ese día ya no quedan tartas. Elige otro día.';return}
   if(!l.length){t.innerHTML='<option value="">Sin horas disponibles</option>';dh.textContent='Hace falta pedir con 48 horas de antelación.';return}
