@@ -196,7 +196,7 @@ var LIM={0:15,1:0,2:5,3:5,4:5,5:15,6:15};
 // Tartas ya reservadas por día, por ejemplo {'2026-12-18':4}. Se actualiza a mano.
 var BOOKED={};
 // Días con el límite de encargos alcanzado: no se puede reservar para estas fechas.
-var CLOSED={'2026-12-22':1,'2026-12-23':1,'2026-12-25':1,'2027-01-01':1};
+var CLOSED={'2026-12-22':1,'2026-12-23':1,'2026-12-25':1,'2026-12-26':1,'2026-12-27':1,'2027-01-01':1};
 // Días en los que solo se pueden encargar ciertos productos (el resto tiene el límite alcanzado).
 var ONLY={'2026-12-24':['tarta']};
 function blocked(v){return !!CLOSED[v]||(ONLY[v]&&ONLY[v].indexOf(type())<0)}
