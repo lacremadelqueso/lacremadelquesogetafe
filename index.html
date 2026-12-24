@@ -177,6 +177,7 @@ footer{padding:28px 0 48px;text-align:center;color:var(--deep)}
     <div class="row"><b>Lunes</b><span>Cerrado</span></div>
     <div class="row"><b>Martes a viernes</b><span>9:45–13:30 · 16:30–19:30</span></div>
     <div class="row"><b>Sábado y domingo</b><span>11:00–14:00</span></div>
+    <div class="row"><b>24 y 31 de diciembre y 5 de enero</b><span>10:00–14:00</span></div>
   </div>
   <div class="menu"><div class="row"><div><b>Dónde estamos</b><small>Calle Avicena 1, Getafe</small></div><a class="tel" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Avicena+1,+Getafe" target="_blank" rel="noopener">Ver mapa</a></div></div>
 </section>
@@ -199,6 +200,8 @@ var BOOKED={};
 var CLOSED={'2026-12-22':1,'2026-12-23':1,'2026-12-25':1,'2026-12-26':1,'2026-12-27':1,'2027-01-01':1};
 // Días en los que solo se pueden encargar ciertos productos (el resto tiene el límite alcanzado).
 var ONLY={'2026-12-24':['tarta']};
+// Días con horario especial de 10:00 a 14:00 (24 y 31 de diciembre y 5 de enero).
+var SPECIAL={'2026-12-24':[600,840],'2026-12-31':[600,840],'2027-01-05':[600,840]};
 function blocked(v){return !!CLOSED[v]||(ONLY[v]&&ONLY[v].indexOf(type())<0)}
 function pad(n){return String(n).padStart(2,'0')}
 function iso(x){return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())}
@@ -225,7 +228,7 @@ function ranges(day){
 }
 function dayOf(v){var p=v.split('-');return p.length<3?null:new Date(+p[0],p[1]-1,+p[2])}
 function left(v){if(type()!=='tarta')return 99;var x=dayOf(v);if(!x)return 0;return (LIM[x.getDay()]||0)-(BOOKED[v]||0)}
-function list(x){var out=[];if(blocked(iso(x)))return out;ranges(x.getDay()).forEach(function(r){for(var m=r[0];m<=r[1]-15;m+=15){var dt=new Date(x.getFullYear(),x.getMonth(),x.getDate(),0,m);if(dt>=earliest)out.push([m,dt])}});return out}
+function list(x){var out=[];if(blocked(iso(x)))return out;(SPECIAL[iso(x)]?[SPECIAL[iso(x)]]:ranges(x.getDay())).forEach(function(r){for(var m=r[0];m<=r[1]-15;m+=15){var dt=new Date(x.getFullYear(),x.getMonth(),x.getDate(),0,m);if(dt>=earliest)out.push([m,dt])}});return out}
 var x0=new Date(earliest.getFullYear(),earliest.getMonth(),earliest.getDate());
 d.min=iso(x0);
 for(var k=0;k<8&&!list(x0).length;k++)x0.setDate(x0.getDate()+1);
@@ -241,6 +244,7 @@ function slots(){
   if(n<=0){t.innerHTML='<option value="">Completo ese día</option>';dh.textContent='Ese día ya no quedan tartas. Elige otro día.';return}
   if(!l.length){t.innerHTML='<option value="">Sin horas disponibles</option>';dh.textContent='Hace falta pedir con 48 horas de antelación.';return}
   if(n<=5)dh.textContent='Quedan '+n+(n===1?' tarta':' tartas')+' ese día.';
+  if(SPECIAL[d.value])dh.textContent='Este día el horario es de 10:00 a 14:00.'+(n<=5?' Quedan '+n+(n===1?' tarta':' tartas')+' ese día.':'');
   l.forEach(function(z){var o=document.createElement('option');o.textContent=pad(Math.floor(z[0]/60))+':'+pad(z[0]%60);t.appendChild(o)});
 }
 d.addEventListener('change',slots);
