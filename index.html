@@ -202,7 +202,9 @@ var CLOSED={'2026-12-22':1,'2026-12-23':1,'2026-12-25':1,'2026-12-26':1,'2026-12
 var ONLY={'2026-12-24':['tarta'],'2026-12-30':['tarta'],'2026-12-31':['tarta']};
 // Días con horario especial de 10:00 a 14:00 (24 y 31 de diciembre y 5 de enero).
 var SPECIAL={'2026-12-24':[600,840],'2026-12-31':[600,840],'2027-01-05':[600,840]};
-function blocked(v){return !!CLOSED[v]||(ONLY[v]&&ONLY[v].indexOf(type())<0)}
+// Productos cerrados todos los días: no se pueden encargar.
+var OFF={'panettone':1};
+function blocked(v){return !!CLOSED[v]||!!OFF[type()]||(ONLY[v]&&ONLY[v].indexOf(type())<0)}
 function pad(n){return String(n).padStart(2,'0')}
 function iso(x){return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())}
 var TARTA=['Clásica','Añejo Don Apolonio','Queso azul Don Apolonio','Milky Bar','Happy Hippo','Kinder Bueno','Oreo','Pantera Rosa','Lotus','Pistacho','Cereales de leche','Nutella','Donut'];
